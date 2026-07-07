@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persona Chat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>Persona Chat</h1>
+  <select id="personaSelect"></select>
+</header>
+
+<main class="chat" id="chat">
+  <div class="empty-state" id="emptyState">Pick a persona above and ask a question.</div>
+</main>
+
+<form class="composer" id="composer" autocomplete="off">
+  <input type="text" id="questionInput" placeholder="Ask about markets, risk, competitors…" required>
+  <button type="submit" id="submitBtn">Send</button>
+</form>
+
+<p class="disclaimer-note">Simulated voices, grounded in retrieved documents — not the real individuals' endorsement.</p>
+
+<script src="app.js"></script>
+</body>
+</html>

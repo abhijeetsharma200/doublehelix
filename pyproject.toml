@@ -1,0 +1,15 @@
+[project]
+name = "techemails-scraper"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "requests",
+    "beautifulsoup4",
+    "brotli",
+    "pypdf",
+    "sentence-transformers",
+    "numpy",
+    "anthropic",
+    "flask",
+    "python-dotenv",
+]
