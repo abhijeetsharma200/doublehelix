@@ -1,9 +1,10 @@
-# Persona Chat
+# Double Helix
 
 Chat with a persona built from a real tech executive's documented voice — private
 emails/texts surfaced in court filings, plus public letters, shareholder letters, and
 congressional testimony. Every answer is grounded in retrieved source material, tagged by
-how "unfiltered" that source is (private correspondence vs. public statement).
+how "unfiltered" that source is (private correspondence vs. public statement) — the two
+strands the name refers to.
 
 ## Quick start (Mac)
 
@@ -16,12 +17,12 @@ cd helix
 `install.sh` installs everything you need (Python package manager, dependencies, the
 local search model) — you don't need anything pre-installed.
 
-Then open `.env` in any text editor and paste in a Claude API key (get one free at
-https://console.anthropic.com/settings/keys):
+Then open `.env` in any text editor and add ONE of these (see `.env.example` for both):
 
-```
-ANTHROPIC_API_KEY=sk-ant-...
-```
+- **Best quality**: a Claude API key from https://console.anthropic.com/settings/keys
+  (`ANTHROPIC_API_KEY=sk-ant-...`) — small usage costs a few cents, not free.
+- **Free, no cost at all**: an OpenRouter key from https://openrouter.ai/settings/keys
+  (`OPENROUTER_API_KEY=sk-or-v1-...`) — uses a free-tier model, genuinely $0.
 
 Then start it:
 
@@ -32,8 +33,8 @@ Then start it:
 Your browser opens automatically to the chat. Leave the terminal window open while
 using it; press Ctrl+C there to stop.
 
-No Claude API key yet? It still runs — it'll fall back to a local [Ollama](https://ollama.com)
-model if one is installed and running, otherwise it'll tell you to add a key.
+Set neither? It still runs — it'll fall back to a local [Ollama](https://ollama.com) model
+if one is installed and running, otherwise it'll tell you to add a key.
 
 ## What's in here
 

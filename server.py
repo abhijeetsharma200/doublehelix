@@ -1,4 +1,4 @@
-"""Flask API + static host for the persona chat frontend.
+"""Flask API + static host for the Double Helix persona chat frontend.
 
 ponytail: same-origin static files + API in one process -- no CORS config, no separate
 dev server, no build step for the frontend.
@@ -92,4 +92,4 @@ def _selfcheck():
 
 if __name__ == "__main__":
     _selfcheck()
-    app.run(port=5050)
+    app.run(port=5050, threaded=True)

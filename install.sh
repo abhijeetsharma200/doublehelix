@@ -2,7 +2,7 @@
 # One-time setup. Run this once after cloning: ./install.sh
 set -e
 
-echo "Setting up Persona Chat..."
+echo "Setting up Double Helix..."
 
 if ! command -v uv >/dev/null 2>&1; then
     echo "Installing uv (Python package manager)..."
