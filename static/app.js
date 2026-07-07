@@ -69,6 +69,7 @@ function renderAnswer(el, data) {
     ? `<div class="sources">${data.sources.map(tierTag).join("")}</div>`
     : "";
   el.innerHTML = `
+    <div class="model-badge">answered by ${data.model}</div>
     <div class="answer-text"></div>
     ${sourcesHtml}
     <div class="disclaimer">${data.disclaimer.replace(/^\[|\]$/g, "")}</div>

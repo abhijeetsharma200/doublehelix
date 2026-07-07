@@ -80,6 +80,14 @@ body {
   border-bottom-left-radius: 4px;
 }
 
+.model-badge {
+  font-size: 0.65rem;
+  color: #b3b8c2;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
 .msg.assistant .sources {
   margin-top: 0.5rem;
   display: flex;
