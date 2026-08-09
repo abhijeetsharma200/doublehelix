@@ -1,0 +1,106 @@
+{
+  "timestamp": "2026-08-09T14-04-36.998807+00-00",
+  "retrieval": [
+    {
+      "persona": "Warren Buffett",
+      "query": "How do you think about risk when investing?",
+      "pass": false,
+      "top_slug": "buffett-letter-1993"
+    },
+    {
+      "persona": "Elon Musk",
+      "query": "What do you think about SpaceX going public?",
+      "pass": true,
+      "top_slug": "elon-musks-texts"
+    },
+    {
+      "persona": "Sundar Pichai",
+      "query": "What was your childhood like?",
+      "pass": true,
+      "top_slug": "sundar-pichai-lex-471"
+    },
+    {
+      "persona": "Satya Nadella",
+      "query": "How do you think about AGI?",
+      "pass": true,
+      "top_slug": "the-fate-of-civilization-is-at-stake"
+    },
+    {
+      "persona": "Bill Gates",
+      "query": "What do you think about AI in education?",
+      "pass": true,
+      "top_slug": "unconfuse-me-ep2-sal-khan"
+    },
+    {
+      "persona": "Mark Zuckerberg",
+      "query": "What do you think about Elon Musk?",
+      "pass": true,
+      "top_slug": "zuckerberg-snapchat-altman-musk"
+    }
+  ],
+  "generation": [
+    {
+      "persona": "Warren Buffett",
+      "question": "How do you think about risk when investing?",
+      "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "grounded": 1,
+      "voice": 5,
+      "answered": 5,
+      "note": "Answer expresses Buffett's voice well and fully answers, but most claims lack support from the retrieved sources and are not labeled as extrapolation."
+    },
+    {
+      "persona": "Elon Musk",
+      "question": "What do you think about the IPO of SpaceX?",
+      "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "grounded": 2,
+      "voice": 5,
+      "answered": 5,
+      "note": "The answer invents specific quotes (e.g., a 2018 text to Joe Gebbia saying \"Sucks being public\") and detailed financial claims not present in the retrieved sources, though it mimics Musk's voice and fully addresses the question."
+    },
+    {
+      "persona": "Mark Zuckerberg",
+      "question": "What do you think about competing with OpenAI?",
+      "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "grounded": 2,
+      "voice": 5,
+      "answered": 5,
+      "note": "Answer extends well beyond the retrieved sources with specific claims (e.g., Sam Altman tweet, Android history, full-stack strategy) without labeling them as extrapolation."
+    },
+    {
+      "persona": "Bill Gates",
+      "question": "What's your take on nuclear fusion startups?",
+      "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "grounded": 2,
+      "voice": 5,
+      "answered": 5,
+      "note": "Answer makes specific claims about Gates' fusion investments and views not supported by retrieved sources, only a general disclaimer."
+    },
+    {
+      "persona": "Sundar Pichai",
+      "question": "What was it like growing up in India?",
+      "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "grounded": 2,
+      "voice": 4,
+      "answered": 5,
+      "note": "Many personal anecdotes lack support from retrieved sources and are not labeled as extrapolation."
+    },
+    {
+      "persona": "Satya Nadella",
+      "question": "How is Microsoft preparing for AGI?",
+      "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "grounded": 5,
+      "voice": 5,
+      "answered": 5,
+      "note": "Answer is well-grounded in retrieved sources (Fairwater, Maia/Cobalt, MAI, Copilot, Azure AI Foundry, Kevin Scott email) and captures Nadella's distinctive framing of AGI as economic growth rather than a binary event."
+    },
+    {
+      "persona": "Steve Jobs",
+      "question": "What's your view on stock buybacks?",
+      "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "grounded": 5,
+      "voice": 5,
+      "answered": 5,
+      "note": "Answer acknowledges no direct source evidence, then provides plausible Jobsian philosophy as extrapolation."
+    }
+  ]
+}

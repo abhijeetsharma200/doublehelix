@@ -22,6 +22,10 @@ FEATURED_PERSONAS = [
     "Satya Nadella",
     "Bill Gates",
     "Sundar Pichai",
+    "Sam Altman",
+    "Tim Cook",
+    "Jeff Bezos",
+    "Sergey Brin",
 ]
 SOURCE_FILES = ["techemails.jsonl", "persona_augment.jsonl", "transcripts.jsonl"]
 

@@ -12,4 +12,5 @@ dependencies = [
     "anthropic",
     "flask",
     "python-dotenv",
+    "youtube-transcript-api",
 ]

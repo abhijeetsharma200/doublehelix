@@ -10,6 +10,7 @@ from extended reasoning. Add adaptive thinking back if answers need deeper multi
 """
 import os
 import sys
+import time
 
 import anthropic
 import requests
@@ -96,21 +97,27 @@ def ask_claude(system, question, max_continuations=3):
     return text, CLAUDE_MODEL
 
 
-def ask_openrouter(system, question):
-    resp = requests.post(
-        OPENROUTER_URL,
-        headers={"Authorization": f"Bearer {OPENROUTER_API_KEY}", "Content-Type": "application/json"},
-        json={
-            "model": OPENROUTER_MODEL,
-            "messages": [
-                {"role": "system", "content": system},
-                {"role": "user", "content": question},
-            ],
-        },
-        timeout=120,
-    )
-    resp.raise_for_status()
-    return resp.json()["choices"][0]["message"]["content"], f"openrouter:{OPENROUTER_MODEL}"
+def ask_openrouter(system, question, retries=1):
+    payload = {
+        "model": OPENROUTER_MODEL,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": question},
+        ],
+    }
+    headers = {"Authorization": f"Bearer {OPENROUTER_API_KEY}", "Content-Type": "application/json"}
+    last_error = None
+    for attempt in range(retries + 1):
+        resp = requests.post(OPENROUTER_URL, headers=headers, json=payload, timeout=120)
+        resp.raise_for_status()
+        data = resp.json()
+        # OpenRouter can return HTTP 200 with an {"error": ...} body instead of "choices"
+        # (upstream rate limit, moderation, free-tier capacity) -- surface it, don't KeyError.
+        if "choices" in data:
+            return data["choices"][0]["message"]["content"], f"openrouter:{OPENROUTER_MODEL}"
+        last_error = data.get("error", data)
+        time.sleep(3)
+    raise RuntimeError(f"OpenRouter returned no completion after {retries + 1} attempts: {last_error}")
 
 
 def ollama_available():
@@ -139,7 +146,17 @@ def _no_claude_credentials(exc):
     return isinstance(exc, TypeError) and "Could not resolve authentication method" in str(exc)
 
 
-def generate(system, question):
+def generate(system, question, backend=None):
+    """backend=None uses the normal Claude -> OpenRouter -> Ollama fallback. Pass an explicit
+    backend ("claude" | "openrouter" | "ollama") to force one -- e.g. eval.py forces
+    "openrouter" so running evals never spends paid Claude credits, regardless of .env."""
+    if backend == "claude":
+        return ask_claude(system, question)
+    if backend == "openrouter":
+        return ask_openrouter(system, question)
+    if backend == "ollama":
+        return ask_ollama(system, question)
+
     try:
         return ask_claude(system, question)
     except Exception as exc:
@@ -161,10 +178,10 @@ def generate(system, question):
     ) from None
 
 
-def chat_detailed(persona, question, index, k=5):
+def chat_detailed(persona, question, index, k=5, backend=None):
     hits = index.search(persona, question, k=k)
     system = build_prompt(persona, hits)
-    answer, model = generate(system, question)
+    answer, model = generate(system, question, backend=backend)
     return {
         "persona": persona,
         "question": question,

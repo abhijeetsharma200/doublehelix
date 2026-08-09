@@ -6,12 +6,16 @@ Adds a third tier alongside the existing private/public-formal split:
   - public-formal stays for anything scripted/prepared (e.g. the Jobs commencement
     speech is explicitly a "prepared text", not a conversation).
 
-Three site patterns:
+Four site patterns:
   1. Direct fetch, plain HTML container (Lex Fridman, Dwarkesh, Tim Ferriss, Acquired).
   2. Direct fetch, PDF (Gates's own podcast transcripts).
   3. Proxied fetch via r.jina.ai for sites with bot-protection that blocks direct
      requests but serve genuinely public content (CNBC, Stanford News) -- consistent
      with using a read-only reader proxy rather than spoofing headers to evade a WAF.
+  4. YouTube's own caption track, for videos where the podcast doesn't publish its own
+     transcript (Economist, "People by WTF", Joe Rogan) -- a first-party platform
+     feature the channel owner's upload carries, not a third-party re-transcription.
+     Lower quality than an edited transcript (auto-captions, no punctuation cleanup).
 """
 import json
 import re
@@ -21,6 +25,7 @@ from io import BytesIO
 import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
+from youtube_transcript_api import YouTubeTranscriptApi
 
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -78,6 +83,15 @@ DWARKESH_EPISODES = [
     ("https://www.dwarkesh.com/p/mark-zuckerberg", "2024", "mark-zuckerberg-dwarkesh-1", ["Mark Zuckerberg"]),
     ("https://www.dwarkesh.com/p/satya-nadella-2", "2025", "satya-nadella-dwarkesh-2", ["Satya Nadella"]),
     ("https://www.dwarkesh.com/p/satya-nadella", "2023", "satya-nadella-dwarkesh-1", ["Satya Nadella"]),
+    ("https://www.dwarkesh.com/p/elon-musk", "2025", "elon-musk-dwarkesh", ["Elon Musk"]),
+]
+
+# (video_id, date, slug, tags, title) -- podcasts with no self-published transcript;
+# captions come straight from YouTube (the channel owner's own upload).
+YOUTUBE_CAPTION_EPISODES = [
+    ("XuoqKYxDHVc", "2026-07-23", "elon-musk-economist", ["Elon Musk"], "The full-length interview with Elon Musk | The Economist"),
+    ("Rni7Fz7208c", "2025-11-30", "elon-musk-people-by-wtf", ["Elon Musk"], "Elon Musk: A Different Conversation w/ Nikhil Kamath | People by WTF Ep. 16"),
+    ("O4wBUysNe2k", "2025", "elon-musk-joe-rogan-2404", ["Elon Musk"], "Joe Rogan Experience #2404 - Elon Musk"),
 ]
 
 TIM_FERRISS_EPISODES = [
@@ -210,6 +224,23 @@ def scrape_stanford_jobs():
         return []
 
 
+def scrape_youtube_captions():
+    print("YouTube captions (no self-published transcript)")
+    rows = []
+    api = YouTubeTranscriptApi()
+    for video_id, date, slug, tags, title in YOUTUBE_CAPTION_EPISODES:
+        try:
+            transcript = api.fetch(video_id)
+            body = " ".join(s.text for s in transcript.snippets)
+            body = re.sub(r"\s*>>\s*", " ", body)  # strip speaker-change markers, no labels anyway
+            rows.append(make_row(title, date, slug, "youtube", body, tags, "public-unscripted"))
+            print(f"  ✓ {slug} ({word_count(body)} words)")
+        except Exception as exc:
+            print(f"  ✗ {slug}: {exc}")
+        time.sleep(1)
+    return rows
+
+
 def main():
     rows = (
         scrape_lex_fridman()
@@ -218,6 +249,7 @@ def main():
         + scrape_acquired()
         + scrape_cnbc()
         + scrape_gates_podcast()
+        + scrape_youtube_captions()
         + scrape_stanford_jobs()
     )
     with open(OUT_JSONL, "w") as f:
