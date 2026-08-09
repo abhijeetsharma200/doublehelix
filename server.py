@@ -23,7 +23,7 @@ FEATURED_PERSONAS = [
     "Bill Gates",
     "Sundar Pichai",
 ]
-SOURCE_FILES = ["techemails.jsonl", "persona_augment.jsonl"]
+SOURCE_FILES = ["techemails.jsonl", "persona_augment.jsonl", "transcripts.jsonl"]
 
 app = Flask(__name__, static_folder="static", static_url_path="")
 _index = None  # lazy-loaded: avoids paying model-load cost just to import this module

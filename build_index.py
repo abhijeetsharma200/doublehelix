@@ -10,7 +10,7 @@ import json
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
-SOURCES = ["techemails.jsonl", "persona_augment.jsonl"]
+SOURCES = ["techemails.jsonl", "persona_augment.jsonl", "transcripts.jsonl"]
 MODEL_NAME = "all-MiniLM-L6-v2"
 CHUNK_WORDS = 350
 CHUNK_OVERLAP = 50
